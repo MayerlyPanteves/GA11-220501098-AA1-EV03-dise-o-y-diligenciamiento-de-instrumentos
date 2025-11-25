@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklists de calidad de software - Completado</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .completion-badge {
+            display: inline-block;
+            background-color: var(--success-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        
+        .checklist-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .checklist-category {
+            margin-bottom: 2rem;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background-color: rgba(46, 204, 113, 0.15);
+            border-radius: 6px;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .checklist-item label {
+            flex: 1;
+            text-decoration: line-through;
+            color: #7f8c8d;
+        }
+        
+        .check-icon {
+            color: var(--success-color);
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .progress-container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), #27ae60);
+            width: 100%;
+        }
+        
+        .progress-text {
+            font-weight: bold;
+            color: var(--primary-color);
+            min-width: 120px;
+        }
+        
+        .section-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--dark-color);
+            background-color: rgba(46, 204, 113, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        .summary {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .summary-card {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .summary-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .summary-card .percentage {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--success-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-card .count {
+            color: var(--dark-color);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .progress-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .progress-bar {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Checklists de calidad de software</h1>
+            <p>Proceso de calidad completado exitosamente</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>Proceso de calidad completado</h2>
+            <p>Todos los checklists han sido verificados y cumplidos exitosamente. El software cumple con los estándares de calidad establecidos.</p>
+            <div class="completion-badge">PROCESO COMPLETADO AL 100%</div>
+        </section>
+        
+        <section class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">100% completado</div>
+        </section>
+        
+        <section class="summary">
+            <h2>Resumen de completitud</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Requisitos</h3>
+                    <div class="percentage">100%</div>
+                    <div class="count">13 de 13 completados</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Diseño</h3>
+                    <div class="percentage">100%</div>
+                    <div class="count">14 de 14 completados</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Código</h3>
+                    <div class="percentage">100%</div>
+                    <div class="count">15 de 15 completados</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Pruebas</h3>
+                    <div class="percentage">100%</div>
+                    <div class="count">15 de 15 completados</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="checklist-section">
+            <h2>Checklist de requisitos - Completado</h2>
+            <p>Todos los requisitos del software han sido correctamente definidos y documentados.</p>
+            <div class="section-progress">13 de 13 completados (100%)</div>
+            
+            <div class="checklist-category">
+                <h3>Completitud y consistencia</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req1">Todos los requisitos funcionales están identificados y descritos</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req2">Los requisitos no funcionales (rendimiento, seguridad, usabilidad) están definidos</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req3">No existen requisitos contradictorios o en conflicto</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req4">Cada requisito es verificable y medible</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req5">Se han identificado todas las restricciones técnicas y de negocio</label>
+                </div>
+            </div>
+            
+            <div class="checklist-category">
+                <h3>Claridad y precisión</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req6">Los requisitos están redactados en un lenguaje claro y sin ambigüedades</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req7">Se utilizan términos consistentes en toda la documentación</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req8">Cada requisito tiene una prioridad asignada (alta, media, baja)</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req9">Los requisitos están trazables a sus fuentes (usuarios, regulaciones, etc.)</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req10">Se han identificado las dependencias entre requisitos</label>
+                </div>
+            </div>
+            
+            <div class="checklist-category">
+                <h3>Validación y aprobación</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req11">Los stakeholders han revisado y validado los requisitos</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req12">Se han documentado los criterios de aceptación para cada requisito</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="req13">Existe un proceso definido para gestionar cambios en los requisitos</label>
+                </div>
+            </div>
+        </section>
+        
+        <section class="checklist-section">
+            <h2>Checklist de diseño - Completado</h2>
+            <p>El diseño del software es sólido, mantenible y cumple con todos los requisitos.</p>
+            <div class="section-progress">14 de 14 completados (100%)</div>
+            
+            <div class="checklist-category">
+                <h3>Arquitectura y estructura</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis1">La arquitectura general está documentada y es entendible</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis2">Los componentes están bien definidos con responsabilidades claras</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis3">Las interfaces entre componentes están especificadas</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis4">Se han considerado patrones de diseño apropiados</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis5">El diseño permite la escalabilidad y el crecimiento futuro</label>
+                </div>
+            </div>
+            
+            <div class="checklist-category">
+                <h3>Calidad de diseño</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis6">El diseño cumple con los principios SOLID</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis7">Se ha minimizado el acoplamiento entre componentes</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis8">Cada componente tiene una alta cohesión interna</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis9">El diseño es lo suficientemente flexible para cambios futuros</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis10">Se han considerado aspectos de seguridad en el diseño</label>
+                </div>
+            </div>
+            
+            <div class="checklist-category">
+                <h3>Documentación y estándares</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis11">Los diagramas de diseño son claros y actualizados</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis12">Se siguen los estándares de diseño establecidos</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis13">Las decisiones de diseño clave están documentadas</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="dis14">El diseño ha sido revisado por pares</label>
+                </div>
+            </div>
+        </section>
+        
+        <section class="checklist-section">
+            <h2>Checklist de código - Completado</h2>
+            <p>El código fuente cumple con los estándares de calidad y las mejores prácticas.</p>
+            <div class="section-progress">15 de 15 completados (100%)</div>
+            
+            <div class="checklist-category">
+                <h3>Legibilidad y mantenibilidad</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod1">El código es legible y sigue convenciones de nomenclatura</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod2">Las funciones y métodos tienen una única responsabilidad</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod3">El código está adecuadamente comentado (sin exceso)</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod4">No hay código duplicado</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod5">Las estructuras de control son simples y comprensibles</label>
+                </div>
+            </div>
+            
+            <div class="checklist-category">
+                <h3>Calidad técnica</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod6">El código pasa el análisis estático sin errores críticos</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod7">Se manejan adecuadamente los casos de error y excepciones</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod8">No hay fugas de memoria o problemas de rendimiento evidentes</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod9">El código es seguro (protección contra inyecciones, XSS, etc.)</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod10">Las dependencias externas están actualizadas y son seguras</label>
+                </div>
+            </div>
+            
+            <div class="checklist-category">
+                <h3>Pruebas y verificación</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod11">Existen pruebas unitarias para la mayoría del código</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod12">La cobertura de código es adecuada (mínimo 80%)</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod13">Las pruebas son independientes y repetibles</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod14">El código ha pasado una revisión por pares</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="cod15">El código se integra correctamente en la rama principal</label>
+                </div>
+            </div>
+        </section>
+        
+        <section class="checklist-section">
+            <h2>Checklist de pruebas - Completado</h2>
+            <p>Las pruebas del software son completas y efectivas.</p>
+            <div class="section-progress">15 de 15 completados (100%)</div>
+            
+            <div class="checklist-category">
+                <h3>Planificación y estrategia</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb1">Existe un plan de pruebas documentado</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb2">Los casos de prueba cubren todos los requisitos funcionales</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb3">Se han definido criterios de entrada y salida para cada prueba</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb4">Se han identificado los datos de prueba necesarios</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb5">El entorno de pruebas está configurado correctamente</label>
+                </div>
+            </div>
+            
+            <div class="checklist-category">
+                <h3>Ejecución y cobertura</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb6">Se han ejecutado pruebas unitarias, de integración y sistema</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb7">Se han realizado pruebas de regresión</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb8">Se han verificado los casos de uso principales y alternativos</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb9">Se han realizado pruebas de rendimiento y carga</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb10">Se han realizado pruebas de seguridad</label>
+                </div>
+            </div>
+            
+            <div class="checklist-category">
+                <h3>Documentación y seguimiento</h3>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb11">Los resultados de las pruebas están documentados</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb12">Los defectos encontrados están reportados y priorizados</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb13">Existe trazabilidad entre casos de prueba y requisitos</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb14">Se ha obtenido la aprobación del cliente o stakeholders</label>
+                </div>
+                <div class="checklist-item">
+                    <span class="check-icon">✓</span>
+                    <label for="prb15">El informe final de pruebas está completo</label>
+                </div>
+            </div>
+        </section>
+        
+        <section class="summary">
+            <h2>Conclusión del proceso de calidad</h2>
+            <p>El software ha pasado exitosamente por todos los procesos de verificación de calidad establecidos. Se han cumplido los 57 criterios de evaluación distribuidos en las cuatro áreas principales:</p>
+            
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Total de verificaciones</h3>
+                    <div class="percentage">57</div>
+                    <div class="count">Criterios evaluados</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Tasa de completitud</h3>
+                    <div class="percentage">100%</div>
+                    <div class="count">Todos los criterios cumplidos</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Estado general</h3>
+                    <div class="percentage">APROBADO</div>
+                    <div class="count">Software listo para producción</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <div class="completion-badge" style="font-size: 1.2rem;">CALIDAD DE SOFTWARE CERTIFICADA</div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Mayerly Panteves Duran</p>
+            <p>Proceso de calidad completado exitosamente - Software certificado</p>
+        </div>
+    </footer>
+</body>
+</html>
